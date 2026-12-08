@@ -43,28 +43,27 @@ const ExperienceItem = ({ job }) => {
     return (
         <div
             ref={ref}
-            className={`relative grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 py-12 border-t border-white/10 transition-all duration-1000 ease-out
+            className={`relative grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-12 py-8 border-t border-white/10 transition-all duration-1000 ease-out
                 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-16'}`}
         >
             {/* Left: meta */}
-            <div className="md:col-span-4 space-y-3">
-                <span className="block font-mono text-sm text-white/30">{job.id}</span>
-                <span className="block text-[11px] tracking-[0.25em] text-white/40 uppercase">{job.period}</span>
+            <div className="md:col-span-4 space-y-2">
+                                <span className="block text-[11px] tracking-[0.25em] text-white/40 uppercase">{job.period}</span>
                 <h3 className="text-2xl md:text-3xl font-bold text-white tracking-tight">{job.role}</h3>
                 <p className="text-lg text-gray-400 font-light">{job.company}</p>
             </div>
 
             {/* Right: details */}
-            <div className="md:col-span-8 space-y-6">
-                <ul className="space-y-4">
+            <div className="md:col-span-8 space-y-4">
+                <ul className="space-y-2.5">
                     {job.points.map((point, i) => (
-                        <li key={i} className="flex gap-4 text-gray-400 leading-relaxed [&_strong]:text-white [&_strong]:font-semibold">
+                        <li key={i} className="flex gap-4 text-gray-400 text-[15px] leading-relaxed [&_strong]:text-white [&_strong]:font-semibold">
                             <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-white/40 shrink-0" />
                             <span>{point}</span>
                         </li>
                     ))}
                 </ul>
-                <div className="flex flex-wrap gap-3 pt-2">
+                <div className="flex flex-wrap gap-2 pt-1">
                     {job.tags.map((tag) => (
                         <span
                             key={tag}
@@ -81,8 +80,8 @@ const ExperienceItem = ({ job }) => {
 
 const Experience = () => {
     return (
-        <section id="experience" className="relative w-full py-24 md:py-32 px-6 md:px-12 lg:px-24 z-10">
-            <div className="max-w-7xl mx-auto">
+        <section id="experience" className="relative w-full min-h-screen flex items-center pt-24 pb-16 px-6 md:px-12 lg:px-24 z-10">
+            <div className="max-w-7xl w-full mx-auto">
                 <div className="flex items-center gap-4 mb-6">
                     <div className="w-12 h-px bg-white/30" />
                     <span className="text-[10px] tracking-[0.4em] font-light text-white/50 uppercase">
@@ -91,7 +90,7 @@ const Experience = () => {
                 </div>
 
                 <h2
-                    className="text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-[1.1] tracking-tight uppercase mb-16"
+                    className="text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-[1.1] tracking-tight uppercase mb-10"
                     style={{ fontFamily: '"Orbitron", sans-serif' }}
                 >
                     WHERE I'VE{' '}

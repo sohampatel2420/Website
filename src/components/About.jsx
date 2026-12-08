@@ -19,7 +19,7 @@ const About = () => {
             <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center pointer-events-auto relative z-10">
                 
                 {/* Left: Profile picture with decorative frame */}
-                <div className="lg:col-span-5 relative group">
+                <div className="lg:col-span-5 relative group w-full mx-auto" style={{ maxWidth: 'calc(70vh * 0.75)' }}>
                     {/* Offset decorative border */}
                     <div 
                         className="absolute top-4 left-4 w-full h-full rounded-2xl border border-white/10 pointer-events-none"
@@ -48,7 +48,7 @@ const About = () => {
                 </div>
 
                 {/* Right: Minimalist block of text */}
-                <div className="lg:col-span-7 flex flex-col justify-center space-y-12 lg:pl-12">
+                <div className="lg:col-span-7 flex flex-col justify-center space-y-8 lg:pl-12">
                     
                     <div className="space-y-6">
                         <div className="flex items-center gap-4">
@@ -64,7 +64,7 @@ const About = () => {
                         </h2>
                     </div>
                     
-                    <div className="space-y-8 border-l border-white/10 pl-6 md:pl-8 py-2 relative">
+                    <div className="space-y-6 border-l border-white/10 pl-6 md:pl-8 py-2 relative">
                         {/* Structural dot */}
                         <div className="absolute -left-[2.5px] top-4 w-1 h-1 bg-white/40 rounded-full"></div>
 
@@ -86,7 +86,7 @@ const About = () => {
                         </div>
                     </div>
                     
-                    <div className="pt-8">
+                    <div className="pt-2">
                         <a href="#work" className="hero-btn-primary-inverse group w-fit">
                             <span>Explore Work</span>
                             <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>

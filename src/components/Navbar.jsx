@@ -28,33 +28,27 @@ const Navbar = () => {
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
 
-      // Temporarily hide button to get element behind it
-      btn.style.pointerEvents = 'none';
-      const el = document.elementFromPoint(centerX, centerY);
-      btn.style.pointerEvents = 'auto';
+      // Find the section behind the button by geometry. elementFromPoint skips
+      // pointer-events:none sections (like the white hero), so it can't be used.
+      let el = null;
+      for (const section of document.querySelectorAll('section')) {
+        const r = section.getBoundingClientRect();
+        if (r.top <= centerY && r.bottom >= centerY && r.left <= centerX && r.right >= centerX) {
+          el = section;
+        }
+      }
 
       if (el) {
-        // Walk up to find the nearest section or element with a background
-        let current = el;
-        while (current && current !== document.body) {
-          const bg = window.getComputedStyle(current).backgroundColor;
-          if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') {
-            // Parse RGB values
-            const match = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
-            if (match) {
-              const r = parseInt(match[1]);
-              const g = parseInt(match[2]);
-              const b = parseInt(match[3]);
-              // Luminance check — light if > 180
-              const luminance = (0.299 * r + 0.587 * g + 0.114 * b);
-              setOnLightSection(luminance > 180);
-              return;
-            }
-          }
-          current = current.parentElement;
+        const bg = window.getComputedStyle(el).backgroundColor;
+        const match = bg && bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);
+        if (match && (match[4] === undefined || parseFloat(match[4]) > 0.5)) {
+          // Luminance check — light if > 180
+          const luminance = 0.299 * +match[1] + 0.587 * +match[2] + 0.114 * +match[3];
+          setOnLightSection(luminance > 180);
+          return;
         }
-        setOnLightSection(false);
       }
+      setOnLightSection(false);
     };
 
     checkSection();
@@ -482,7 +476,8 @@ const Navbar = () => {
           display: flex;
           align-items: center;
           gap: 4rem;
-          padding: 2rem 0;
+          padding: clamp(0.5rem, 2vh, 2rem) 0;
+          min-height: 0;
         }
 
         /* Left column: links */
@@ -500,7 +495,7 @@ const Navbar = () => {
           align-items: baseline;
           gap: 1rem;
           text-decoration: none;
-          padding: 1rem 0;
+          padding: clamp(0.25rem, 1.4vh, 1rem) 0;
           transform: translateY(40px);
           opacity: 0;
           transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
@@ -539,7 +534,7 @@ const Navbar = () => {
         }
         .nav-link-text {
           font-family: "Orbitron", sans-serif;
-          font-size: clamp(2rem, 5vw, 4rem);
+          font-size: clamp(1.6rem, min(5vw, 7.5vh), 4rem);
           font-weight: 800;
           color: #ffffff;
           letter-spacing: 0.03em;
@@ -631,13 +626,13 @@ const Navbar = () => {
             padding-left: 0;
           }
           .nav-link-text {
-            font-size: clamp(1.8rem, 8vw, 2.8rem);
+            font-size: clamp(1.5rem, min(8vw, 6.5vh), 2.8rem);
           }
           .nav-decor-col {
             display: none;
           }
           .nav-link-item {
-            padding: 0.7rem 0;
+            padding: clamp(0.25rem, 1.2vh, 0.7rem) 0;
           }
           .nav-hamburger {
             width: 50px;

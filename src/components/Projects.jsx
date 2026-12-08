@@ -17,7 +17,14 @@ const PROJECTS = [
         ],
         demoLink: "https://app.invokeengine.com",
         repoLink: null,
-        image: null
+        image: null,
+        // Slideshow: dark/light login, then dark/light chat (rotates every 3s)
+        images: [
+            "/images/projects/invoke/1-dark-login.webp",
+            "/images/projects/invoke/2-light-login.webp",
+            "/images/projects/invoke/3-dark-chat.webp",
+            "/images/projects/invoke/4-light-chat.webp"
+        ]
     }
 ];
 
@@ -25,6 +32,14 @@ const ProjectCard = ({ project, index }) => {
     const cardRef = useRef(null);
     const [isVisible, setIsVisible] = useState(false);
     const isEven = index % 2 === 0;
+    const [slide, setSlide] = useState(0);
+    const slideCount = project.images?.length || 0;
+
+    useEffect(() => {
+        if (slideCount < 2) return;
+        const id = setInterval(() => setSlide((s) => (s + 1) % slideCount), 3000);
+        return () => clearInterval(id);
+    }, [slideCount]);
 
     useEffect(() => {
         const observer = new IntersectionObserver(
@@ -43,7 +58,7 @@ const ProjectCard = ({ project, index }) => {
     return (
         <div
             ref={cardRef}
-            className={`relative flex flex-col md:flex-row items-center w-full mb-24 md:mb-40 transition-all duration-1000 ease-out
+            className={`relative flex flex-col md:flex-row items-center w-full mb-16 md:mb-24 transition-all duration-1000 ease-out
                 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-24'}`}
         >
             {/* Timeline Node Dot */}
@@ -56,8 +71,18 @@ const ProjectCard = ({ project, index }) => {
 
                 {/* Image Section */}
                 <div className={`w-full md:w-1/2 ${isEven ? 'md:pr-16' : 'md:pl-16'}`}>
-                    <div className="w-full aspect-video bg-[rgba(24,24,27,0.5)] border border-zinc-800 rounded-lg relative overflow-hidden group mb-8 md:mb-0 backdrop-blur-sm">
-                        {project.image ? (
+                    <div className={`w-full ${slideCount > 0 ? 'aspect-[1917/860]' : 'aspect-video'} bg-[rgba(24,24,27,0.5)] border border-zinc-800 rounded-lg relative overflow-hidden group mb-8 md:mb-0 backdrop-blur-sm`}>
+                        {slideCount > 0 ? (
+                            project.images.map((src, i) => (
+                                <img
+                                    key={src}
+                                    src={src}
+                                    alt={`${project.title} screenshot ${i + 1}`}
+                                    className="absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-1000 ease-in-out"
+                                    style={{ opacity: i === slide ? 1 : 0 }}
+                                />
+                            ))
+                        ) : project.image ? (
                             <img 
                                 src={project.image} 
                                 alt={project.title} 
@@ -68,7 +93,7 @@ const ProjectCard = ({ project, index }) => {
                                 {project.id}
                             </div>
                         )}
-                        <div className="absolute inset-0 bg-zinc-900/40 group-hover:bg-transparent transition-colors duration-500" />
+                        {slideCount === 0 && <div className="absolute inset-0 bg-zinc-900/40 group-hover:bg-transparent transition-colors duration-500" />}
                     </div>
                 </div>
 
@@ -168,10 +193,10 @@ const Projects = () => {
     }, []);
 
     return (
-        <section id="work" className="py-24 md:py-32 px-6 md:px-12 lg:px-24 bg-transparent text-zinc-50 min-h-screen">
+        <section id="work" className="pt-24 pb-12 md:pt-28 md:pb-16 px-6 md:px-12 lg:px-24 bg-transparent text-zinc-50 min-h-screen">
             <div className="max-w-7xl mx-auto">
 
-                <div className="flex flex-col gap-4 mb-24 md:mb-40">
+                <div className="flex flex-col gap-4 mb-12 md:mb-16">
                     <h2 className="text-4xl md:text-6xl font-black tracking-tight uppercase text-zinc-100">
                         Featured Project
                     </h2>

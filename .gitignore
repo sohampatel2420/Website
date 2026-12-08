@@ -25,3 +25,8 @@ dist-ssr
 
 # Source resume (served copy lives in public/)
 Soham Patel Resume AI Engineer.pdf
+# Source screenshots (optimized copies live in public/images/projects/invoke/)
+/dark chat page.png
+/dark login page.png
+/light chat page.png
+/light login page.png
