@@ -11,6 +11,7 @@ import About from './components/About';
 import Contact from './components/Contact';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
+import Experience from './components/Experience';
 import Loader from './components/Loader';
 import Scroll_Indicator from './components/Scroll_Indicator'
 import SmoothCursor from './components/SmoothCursor'
@@ -31,6 +32,7 @@ const App = () => {
       <main>
         <Hero/>
         <About/>
+        <Experience/>
         <Skills/>
         <Projects/>
         <Contact/>

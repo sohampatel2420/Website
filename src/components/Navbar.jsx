@@ -3,9 +3,10 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 const navItems = [
   { num: '01', label: 'HOME', href: '#home', desc: 'Back to the beginning' },
   { num: '02', label: 'ABOUT', href: '#about', desc: 'Who I am & what drives me' },
-  { num: '03', label: 'SKILLS', href: '#skills', desc: 'Data Science & AI toolkit' },
-  { num: '04', label: 'PROJECTS', href: '#work', desc: 'ML & GenAI case studies' },
-  { num: '05', label: 'CONTACT', href: '#contact', desc: 'Let\'s build something together' },
+  { num: '03', label: 'EXPERIENCE', href: '#experience', desc: 'Where I have worked' },
+  { num: '04', label: 'SKILLS', href: '#skills', desc: 'AI engineering toolkit' },
+  { num: '05', label: 'PROJECTS', href: '#work', desc: 'Production AI builds' },
+  { num: '06', label: 'CONTACT', href: '#contact', desc: 'Let\'s build something together' },
 ];
 
 const Navbar = () => {

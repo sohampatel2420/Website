@@ -45,6 +45,7 @@ const Hero = () => {
 
   return (
     <section
+      id="home"
       className="relative w-full min-h-dvh flex flex-col justify-center overflow-hidden z-10 pointer-events-none"
       style={{ background: '#ffffff' }}
     >
@@ -173,7 +174,7 @@ const Hero = () => {
                 transition: 'opacity 0.8s ease 0.8s, transform 0.8s ease 0.8s',
               }}
             >
-              Data Science enthusiast building intelligent ML & GenAI solutions — focused on predictive analytics, NLP, and real-world problem solving.
+              AI Engineer with a data science background, building production Generative AI and full-stack applications — RAG, LangGraph agents, MCP and LLM evaluation.
             </p>
 
             {/* Buttons */}
@@ -195,7 +196,7 @@ const Hero = () => {
                 </svg>
               </button>
               <a
-                href="https://drive.google.com/file/d/1i3QNnyNingzwFoWASd2ULArnKHvvSPCL/view?usp=sharing"
+                href="/Soham_Patel_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hero-btn-outline"
@@ -235,18 +236,18 @@ const Hero = () => {
                   className="ml-3 text-xs tracking-wider uppercase"
                   style={{ color: '#282828', fontFamily: 'monospace' }}
                 >
-                  data_scientist.py
+                  ai_engineer.py
                 </span>
               </div>
 
               {/* Code content */}
               <div className="px-5 py-5" style={{ fontFamily: '"Fira Code", "Courier New", monospace', fontSize: '13px', lineHeight: '1.9' }}>
                 {[
-                  { num: '1', code: <><span style={{ color: '#7c7c7c' }}>data_scientist</span> <span style={{ color: '#0a0a0a' }}>=</span> {'{'}</> },
+                  { num: '1', code: <><span style={{ color: '#7c7c7c' }}>ai_engineer</span> <span style={{ color: '#0a0a0a' }}>=</span> {'{'}</> },
                   { num: '2', code: <>&nbsp;&nbsp;name: <span style={{ color: '#555' }}>"Soham Patel"</span>,</> },
-                  { num: '3', code: <>&nbsp;&nbsp;role: <span style={{ color: '#555' }}>"Data Scientist"</span>,</> },
-                  { num: '4', code: <>&nbsp;&nbsp;stack: [<span style={{ color: '#555' }}>"Python"</span>, <span style={{ color: '#555' }}>"ML"</span>, <span style={{ color: '#555' }}>"GenAI"</span>],</> },
-                  { num: '5', code: <>&nbsp;&nbsp;passion: <span style={{ color: '#555' }}>"Turning data into insights"</span>,</> },
+                  { num: '3', code: <>&nbsp;&nbsp;role: <span style={{ color: '#555' }}>"AI Engineer"</span>,</> },
+                  { num: '4', code: <>&nbsp;&nbsp;stack: [<span style={{ color: '#555' }}>"Python"</span>, <span style={{ color: '#555' }}>"LangGraph"</span>, <span style={{ color: '#555' }}>"RAG"</span>],</> },
+                  { num: '5', code: <>&nbsp;&nbsp;passion: <span style={{ color: '#555' }}>"Shipping AI to production"</span>,</> },
                   { num: '6', code: <>{'};'}</> },
                 ].map((line) => (
                   <div key={line.num} className="flex items-start gap-4">

@@ -4,41 +4,20 @@ import { ExternalLink, Github } from 'lucide-react';
 const PROJECTS = [
     {
         id: "01",
-        title: "AI E-Commerce Analyst",
-        subtitle: "Predictive Analytics & LLM Insights",
-        description: "An end-to-end predictive analytics system that forecasts next-day e-commerce revenue using machine learning. Integrates LLM-based automated insight generation for business analysis, with interactive Streamlit dashboards for real-time data exploration and visualization.",
-        tags: ["Python", "Pandas", "XGBoost", "Scikit-learn", "LLMs", "Streamlit"],
+        title: "Invoke Engine",
+        subtitle: "Full-Stack AI Chat Platform",
+        description: "A ChatGPT-style AI assistant with SSE token streaming, a LangGraph agent (routing, tool calling, human-in-the-loop approval), persistent conversation memory and a production-grade RAG pipeline over user documents. Containerized with Docker, tested in GitHub Actions CI and deployed on Railway with a custom domain.",
+        tags: ["Python", "FastAPI", "LangGraph", "Next.js", "PostgreSQL", "Qdrant", "Docker", "MCP"],
         features: [
-            "End-to-end predictive analytics pipeline with XGBoost",
-            "Next-day e-commerce revenue forecasting",
-            "LLM-based automated business insight generation",
-            "Interactive Streamlit dashboard for data visualization"
+            "Hybrid dense + BM25 RAG with RRF fusion, cross-encoder reranking, corrective retrieval and clickable citations",
+            "Eval harness with RAGAS-style metrics + LLM judge: 0.90 answer correctness, 0.87 faithfulness, gated in CI",
+            "Four LLM platforms (40+ models) behind one interface with retry, automatic fallback and circuit breaker",
+            "Guardrails: safety classification, prompt-injection detection, per-user rate limits, rotating refresh tokens",
+            "MCP client (web search & fetch) and MCP server exposing document search to external AI apps"
         ],
-        demoLink: "https://github.com/sohampatel2420/AI-Powered-E-Commerce-Growth-Analyst",
-        repoLink: "https://github.com/sohampatel2420/AI-Powered-E-Commerce-Growth-Analyst.git",
-        image: "/images/projects/ecommerce.png"
-    },
-    {
-        id: "02", 
-        title: "RAG PDF Q&A", 
-        subtitle: "Retrieval-Augmented Generation System", 
-        description: "A Retrieval-Augmented Generation (RAG) pipeline for document-based question answering. Uses FAISS vector search with embedding-based semantic retrieval and local LLMs via Ollama to generate accurate, context-aware responses from uploaded PDF documents.", 
-        tags: ["Python", "FAISS", "Embeddings", "LLMs", "Ollama", "Streamlit"], 
-        features: [ "RAG pipeline for intelligent document Q&A", "FAISS vector search with semantic retrieval", "Local LLM inference via Ollama", "Streamlit-based interactive PDF upload & query interface" ],
-        demoLink: "https://github.com/sohampatel2420/RAG-powered-PDF-Search-Engine",
-        repoLink: "https://github.com/sohampatel2420/RAG-powered-PDF-Search-Engine.git",
-        image: "/images/projects/ragpdf.png"
-    },
-    {
-        id: "03", 
-        title: "Vehicle Data EDA", 
-        subtitle: "Exploratory Data Analysis Project", 
-        description: "A comprehensive exploratory data analysis project on a real-world vehicle dataset. Performed end-to-end data cleaning, preprocessing, and statistical analysis to uncover hidden trends and patterns, with rich visualizations created using Matplotlib and Seaborn.",
-        tags: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn", "Jupyter"],
-        features: [ "End-to-end data cleaning and preprocessing", "Statistical analysis with trend identification", "Rich data visualizations and pattern discovery", "Jupyter Notebook-based reproducible analysis" ], 
-        demoLink: "https://github.com/sohampatel2420/Vehicle-Dataset-Comprehensive-Data-Analysis", 
-        repoLink: "https://github.com/sohampatel2420/Vehicle-Dataset-Comprehensive-Data-Analysis.git",
-        image: "/images/projects/vehicle.png"
+        demoLink: "https://app.invokeengine.com",
+        repoLink: null,
+        image: null
     }
 ];
 
@@ -113,8 +92,8 @@ const ProjectCard = ({ project, index }) => {
                     <div className="mb-8 w-full">
                         <ul className={`flex flex-col gap-3 ${!isEven && 'md:items-end'}`}>
                             {project.features.map((feature, i) => (
-                                <li key={i} className={`flex items-center gap-3 text-sm text-zinc-400 ${!isEven ? 'md:flex-row-reverse' : ''}`}>
-                                    <div className="w-1.5 h-1.5 rounded-full bg-zinc-700 shrink-0" />
+                                <li key={i} className={`flex items-start gap-3 text-sm text-zinc-400 ${!isEven ? 'md:flex-row-reverse' : ''}`}>
+                                    <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-zinc-700 shrink-0" />
                                     {feature}
                                 </li>
                             ))}
@@ -138,17 +117,19 @@ const ProjectCard = ({ project, index }) => {
                             target="_blank" rel="noopener noreferrer"
                             className="hero-btn-primary-inverse group"
                         >
-                            <span>VIEW PROJECT</span>
+                            <span>LIVE DEMO</span>
                             <ExternalLink size={16} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                         </a>
-                        <a
-                            href={project.repoLink}
-                            target="_blank" rel="noopener noreferrer"
-                            className="hero-btn-outline-inverse group"
-                        >
-                            <span>SOURCE CODE</span>
-                            <Github size={16} />
-                        </a>
+                        {project.repoLink && (
+                            <a
+                                href={project.repoLink}
+                                target="_blank" rel="noopener noreferrer"
+                                className="hero-btn-outline-inverse group"
+                            >
+                                <span>SOURCE CODE</span>
+                                <Github size={16} />
+                            </a>
+                        )}
                     </div>
                 </div>
             </div>
@@ -192,7 +173,7 @@ const Projects = () => {
 
                 <div className="flex flex-col gap-4 mb-24 md:mb-40">
                     <h2 className="text-4xl md:text-6xl font-black tracking-tight uppercase text-zinc-100">
-                        Selected Works
+                        Featured Project
                     </h2>
                     <div className="w-24 h-1 bg-zinc-800" />
                 </div>

@@ -54,7 +54,7 @@ const About = () => {
                         <div className="flex items-center gap-4">
                             <div className="w-12 h-px bg-white/30" />
                             <span className="text-[10px] tracking-[0.4em] font-light text-white/50 uppercase">
-                                The Data Scientist
+                                AI Engineer | Data Scientist
                             </span>
                         </div>
                         
@@ -69,14 +69,14 @@ const About = () => {
                         <div className="absolute -left-[2.5px] top-4 w-1 h-1 bg-white/40 rounded-full"></div>
 
                         <p className="text-gray-400 text-lg md:text-xl leading-relaxed font-light max-w-xl">
-                            I am <span className="text-white font-bold">Soham Patel</span>, a Data Science enthusiast with hands-on experience in Machine Learning, Deep Learning, NLP, Generative AI and Agentic-AI. Proficient in Python, SQL, data preprocessing, exploratory data analysis, and model building. Actively seeking Data Science / AI-ML opportunities to apply analytical and problem-solving skills in real-world scenarios.
+                            I am <span className="text-white font-bold">Soham Patel</span>, an AI Engineer with a data science background, building production Generative AI and full-stack applications. Experienced in RAG, LangGraph agents, MCP, LLM evaluation, guardrails and observability, with strong Python backend skills (FastAPI, PostgreSQL, SQLAlchemy) and Next.js frontends. I have delivered CRM, HRMS SaaS and ERP systems and shipped a containerized AI platform with CI/CD.
                         </p>
                         
                         <div className="grid grid-cols-2 gap-8 pt-4">
                             <div className="space-y-2">
                                 <span className="block text-[10px] tracking-[0.2em] text-white/30 uppercase">Focus</span>
-                                <span className="block text-md text-gray-300 font-light">Machine Learning & AI</span>
-                                <span className="block text-md text-gray-300 font-light">Generative AI & Agentic AI</span>
+                                <span className="block text-md text-gray-300 font-light">Generative AI & LLM Systems</span>
+                                <span className="block text-md text-gray-300 font-light">Full-Stack AI Applications</span>
                             </div>
                             <div className="space-y-2">
                                 <span className="block text-[10px] tracking-[0.2em] text-white/30 uppercase">Education</span>

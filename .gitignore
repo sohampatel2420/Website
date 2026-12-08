@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Source resume (served copy lives in public/)
+Soham Patel Resume AI Engineer.pdf
