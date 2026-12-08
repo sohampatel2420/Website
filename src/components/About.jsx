@@ -87,7 +87,14 @@ const About = () => {
                     </div>
                     
                     <div className="pt-2">
-                        <a href="#work" className="hero-btn-primary-inverse group w-fit">
+                        <a
+                            href="#experience"
+                            onClick={(e) => {
+                                e.preventDefault();
+                                document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' });
+                            }}
+                            className="hero-btn-primary-inverse group w-fit"
+                        >
                             <span>Explore Work</span>
                             <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />

@@ -196,7 +196,7 @@ const Hero = () => {
                 </svg>
               </button>
               <a
-                href="/Soham_Patel_Resume.pdf"
+                href="https://drive.google.com/file/d/1YqjGuGNvh5Znb08TGwP0mtnm7VcnaFBL/view"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hero-btn-outline"
