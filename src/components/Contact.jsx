@@ -55,7 +55,7 @@ const Contact = () => {
         <section
             ref={sectionRef}
             id="contact"
-            className="min-h-screen py-20 px-6 md:px-12 lg:px-24 flex flex-col justify-center relative overflow-hidden text-white"
+            className="min-h-screen pt-20 pb-10 px-6 md:px-12 lg:px-24 flex flex-col justify-center relative overflow-hidden text-white"
         >
             {/* Ambient Background Blur */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] md:w-[50vw] md:h-[50vw] bg-white/2 rounded-full blur-[100px] pointer-events-none -z-10"></div>
@@ -63,7 +63,7 @@ const Contact = () => {
             <div className="w-full max-w-7xl mx-auto z-10 flex flex-col h-full justify-between">
                 
                 {/* Hero Typography */}
-                <div className="grow flex flex-col justify-center mt-12 md:mt-24 mb-16 lg:mb-24">
+                <div className="grow flex flex-col justify-center mt-8 md:mt-12 mb-10 lg:mb-14">
                     <div className="tracking-tighter leading-[0.85] orbitron-title font-bold uppercase">
                         <div className="overflow-hidden py-1">
                             <h2 className="text-[13vw] md:text-[9vw] lg:text-[7.5vw] flex flex-wrap gap-x-3 md:gap-x-6">
@@ -130,7 +130,7 @@ const Contact = () => {
                     </div>
                     
                     {/* Copyright row */}
-                    <div className="mt-16 sm:mt-24 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-gray-400 font-light tracking-widest uppercase contact-bottom-item">
+                    <div className="mt-10 sm:mt-14 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-gray-400 font-light tracking-widest uppercase contact-bottom-item">
                         <p>© {new Date().getFullYear()} <span className="text-white font-bold">Soham Patel</span>. All Rights Reserved.</p>
                         <button onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})} className="hover-trigger hover:text-white transition-colors duration-300 uppercase tracking-widest flex items-center gap-2">
                             Back to top
